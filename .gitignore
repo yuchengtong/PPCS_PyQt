@@ -4,4 +4,5 @@ __pycache__/
 .idea/
 source/runs/
 source/settings.json
+source/cases/template/qlgd.wbpz
 _ghcli/
