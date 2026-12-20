@@ -1,0 +1,22 @@
+算例模板目录（source/cases/template）
+================================
+
+本目录只保留当前 Workbench 流程真正用到的文件：
+
+1) qlgd.wbpz
+   ANSYS Workbench 工程归档。提交求解时由脚本解包到该算例自己的
+   source\runs\<算例名>\project\ 目录，不写入软件根下的共享 project\。
+
+2) qlgd.wbjn.tpl
+   Workbench Journal 模板。占位符：
+   {{WBZ}} 归档路径
+   {{WBPJ}} 该算例的工程文件路径
+   {{P1}} 投料总时间，单位 s
+   {{P2}} 颗粒质量流量，单位 kg/s
+   {{P3}} {{P4}} {{P5}} 粒径，单位 m
+   {{P6}} 进风风速，单位 m/s
+   {{PROCS}} 并行核数
+   {{ITERS}} 迭代步数
+
+软件按界面参数替换后写入 source\runs\<算例名>\run.wbjn，每次只改副本，本目录文件不动。
+缺少 qlgd.wbpz 时，仍可做参数校核、单位换算和脚本渲染；真正提交求解会提示缺少归档。

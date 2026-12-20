@@ -1,0 +1,47 @@
+---
+description: PPCS_PyQt UI coding style
+alwaysApply: true
+---
+
+# PPCS_PyQt 界面风格
+
+改 `PPCS_PyQt` 时按现有代码风格写，不要另起一套命名。
+
+## 文件和类名
+
+- 文件名和类名对齐，并带 Qt 类型后缀。
+- 页面：`simulation_page_widget.py` / `SimulationPageWidget`，`electrostatic_page_widget.py` / `ElectrostaticPageWidget`
+- 侧栏：`sidebar_frame.py` / `SidebarFrame`
+- 主窗口：`main_window.py` / `MainWindow`
+- 可复用控件：`BannerLabel`、`PanelFrame`、`NavItemFrame`、`ParameterFormWidget`、`KeyValueListWidget`、`StepTableWidget`、`LineChartWidget`、`ContourCardFrame`、`LogViewEdit`
+
+## 入口和样式
+
+- 启动入口只留 `main.py`，不要再加 `ui/app.py`
+- 外观写在 `ui/theme.qss`，Python 只负责加载
+- 界面用代码搭建，不用 `.ui` 文件，不用 `fields.py`
+
+## 命名
+
+- 局部控件、布局、`self.` 成员都用驼峰，并带类型后缀：`rootWidget`、`vLayout`、`stackedWidget`、`titleLabel`、`self.sidebarFrame`、`self.simulationPageWidget`、`self.statusTextLabel`
+- 返回控件的辅助函数也用驼峰加类型后缀：`_nodeHeaderWidget()`、`_kpiFrame()`
+- 槽函数、信号、普通方法保持下划线：`_show_page`、`status_changed`、`set_active`
+- 字段定义写在各自页面里：仿真参数在仿真页，静电参数在静电页
+
+## 分层
+
+- 界面层只负责显示和录入
+- 计算内核在 `core/`：参数校核、单位换算、Journal 渲染、结果检查、静电预测
+- 应用层在 `application/`：校核编排、提交、停止、进度查询，并把结果整理给界面
+
+```python
+# GOOD
+self.sidebarFrame = SidebarFrame()
+self.simulationPageWidget = SimulationPageWidget()
+vLayout.addWidget(headerFrame)
+
+# BAD
+self.sidebar = SidebarFrame()
+self.simulation_page = SimulationPageWidget()
+vLayout.addWidget(_header())
+```
